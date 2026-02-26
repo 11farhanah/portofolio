@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== GLOBAL SETTINGS ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* ===== RESPONSIVE GLOBAL SECTION ===== */
+section {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  section {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* ===== MOBILE SAFE AREA ===== */
+@supports (padding: env(safe-area-inset-top)) {
+  body {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* ===== GLOBAL FUTURISTIC GLOW ===== */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+/* Glow light mengikuti cursor */
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: radial-gradient(
+    450px circle at var(--x) var(--y),
+    rgba(6, 182, 212, 0.35),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+/* Hover effect */
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+.glow-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 0 40px rgba(6, 182, 212, 0.4);
+}
+
+/* Click effect */
+.glow-card:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 50px rgba(6, 182, 212, 0.7);
+}
+
+/* ===== PERFORMANCE MOBILE ===== */
+@media (hover: none) {
+  .glow-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* ===== SCROLLBAR FUTURISTIC ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #06b6d4, #0ea5e9);
+  border-radius: 999px;
+}
+
+/* ===== SELECTION COLOR ===== */
+::selection {
+  background: #06b6d4;
+  color: white;
+}
+
+/* ===== SMOOTH INPUT ===== */
+input,
+textarea,
+button {
+  transition: all 0.25s ease;
+}
+
+/* ===== IMAGE SMOOTH ===== */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* SCROLLBAR MINIMAL FUTURISTIC */
+
+.scrollbar-custom::-webkit-scrollbar {
+  height: 5px; /* lebih tipis */
+}
+
+.scrollbar-custom::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12); /* lebih halus */
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+.scrollbar-custom:hover::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.4);
+  height: 4px; /* sedikit membesar saat hover */
+}
+
+/* Firefox */
+.scrollbar-custom {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.12) transparent;
+}
